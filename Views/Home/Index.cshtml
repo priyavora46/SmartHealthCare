@@ -1,0 +1,499 @@
+﻿@{
+    ViewBag.Title = "Home";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+
+    /* Home Page Specific Styles (Aligned with Mint/Teal Theme) */
+
+    /* Hero Section */
+        .hero-section {
+                padding: 80px 0 100px 0;
+                background: linear-gradient(135deg, var(--background-color) 0%, #ffffff 100%);
+
+    }
+
+        .min-vh-75 {
+                min-height: 75vh;
+
+    }
+
+        .hero-title {
+                color: var(--primary-color);
+                font-weight: 700;
+                letter-spacing: -1px;
+
+    }
+
+        .hero-img-container {
+                border-radius: 15px;
+                overflow: hidden;
+                box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+
+    }
+
+
+    /* Feature Cards /
+    .features-section {
+        padding: 60px 0;
+        background-color: #ffffff; / Use white background for contrast */
+
+    }
+
+        .feature-card {
+                transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s;
+                border-radius: 15px;
+                border: 1px solid #f0f0f0;
+                overflow: hidden;
+
+    }
+
+            .feature-card:hover {
+                    transform: translateY(-8px);
+                    box-shadow: 0 12px 25px rgba(0, 168, 150, 0.15) !important;
+
+    }
+
+        .feature-icon {
+                width: 70px;
+                height: 70px;
+                border-radius: 50%;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                margin: 0 auto;
+                font-size: 28px;
+                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+
+    }
+
+            .feature-icon.bg-primary {
+                    background-color: var(--primary-color) !important;
+
+    }
+
+            .feature-icon.bg-info {
+                    background-color: var(--secondary-color) !important;
+
+    }
+
+
+    /* How It Works */
+        .how-it-works-section {
+                padding: 60px 0;
+
+    }
+
+        .step-number {
+                width: 60px;
+                height: 60px;
+                border-radius: 50%;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 28px;
+                font-weight: 700;
+                margin: 0 auto;
+                background-color: var(--primary-color);
+                color: #fff;
+
+    }
+
+
+    /* CTA Section */
+        .cta-section {
+                background-color: var(--primary-color);
+                padding: 50px 0;
+                border-radius: 15px;
+                margin-top: 50px;
+                margin-bottom: 50px;
+                box-shadow: 0 10px 20px rgba(0, 168, 150, 0.2);
+
+    }
+
+
+    /* Infinite Logo Ticker (New Dynamic Content) */
+        .logo-ticker {
+                overflow: hidden;
+                padding: 30px 0;
+                background-color: #fff;
+                border-top: 1px solid #eee;
+                border-bottom: 1px solid #eee;
+                white-space: nowrap;
+
+    }
+
+        .logo-slide {
+                display: inline-block;
+                animation: slide-left 30s linear infinite;
+                padding-left: 100%; /* Start off-screen */
+
+    }
+
+            .logo-slide img {
+                    height: 70px; /* <<< INCREASED SIZE HERE /
+            margin: 0 60px; / <<< ADJUSTED MARGIN HERE */
+                    filter: grayscale(100%);
+                    opacity: 0.6;
+                    transition: opacity 0.3s;
+
+    }
+
+                .logo-slide img:hover {
+                        opacity: 1;
+                        filter: grayscale(0%);
+
+    }
+
+        @@keyframes slide-left {
+                0%
+
+    {
+                    transform: translateX(0);
+
+    }
+
+            100% {
+                    transform: translateX(-100%);
+
+    }
+
+
+    }
+
+
+    /* Testimonial Card */
+        .testimonial-card {
+                background-color: #fff;
+                border-radius: 15px;
+                padding: 30px;
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+                border-top: 5px solid var(--primary-color);
+                height: 100%;
+                text-align: center;
+
+    }
+
+                .testimonial-card i {
+                        color: var(--secondary-color);
+                        font-size: 24px;
+                        margin-bottom: 15px;
+
+        }
+
+        .carousel-control-prev-icon, .carousel-control-next-icon {
+                filter: invert(0.8);
+
+    }
+
+
+    /* Stats Section /
+    .stats-section {
+        padding: 80px 0;
+        background-color: #f4fcfb; / Very light background for contrast */
+            border-top: 1px solid #e9ecef;
+            border-bottom: 1px solid #e9ecef;
+
+    }
+</style>
+
+<!-- Hero Section -->
+
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center min-vh-75">
+            <div class="col-lg-6 mb-5 mb-lg-0">
+                <h1 class="display-3 hero-title mb-4">
+                    Innovating <span style="color:var(--secondary-color);">Health,</span> Streamlining Care.
+                </h1>
+                <p class="lead text-muted mb-5">
+                    Your modern, secure, and comprehensive platform for patient records, doctor management, and seamless appointment booking. We connect healthcare, digitally.
+                </p>
+                <div class="d-flex flex-column flex-sm-row gap-3">
+                    @if (User.Identity.IsAuthenticated)
+                    {
+                        if (User.IsInRole("Admin"))
+                        {
+                            <a href="@Url.Action("Dashboard", "Admin")" class="btn btn-primary btn-lg">
+                                <i class="fas fa-tachometer-alt"></i> Admin Dashboard
+                            </a>
+                        }
+                        else if (User.IsInRole("Doctor"))
+                        {
+                            <a href="@Url.Action("Dashboard", "Doctor")" class="btn btn-primary btn-lg">
+                                <i class="fas fa-stethoscope"></i> Doctor Panel
+                            </a>
+                        }
+                        else if (User.IsInRole("Patient"))
+                        {
+                            <a href="@Url.Action("Dashboard", "Patient")" class="btn btn-primary btn-lg">
+                                <i class="fas fa-user-circle"></i> Patient Panel
+                            </a>
+                        }
+                    }
+                    else
+                    {
+                        <a href="@Url.Action("Register", "Account")" class="btn btn-primary btn-lg">
+                            <i class="fas fa-user-plus"></i> Get Started Today
+                        </a>
+                        <a href="@Url.Action("Login", "Account")" class="btn btn-outline-secondary btn-lg" style="--bs-btn-color: var(--primary-color); --bs-btn-border-color: var(--primary-color); --bs-btn-hover-bg: var(--primary-color); --bs-btn-hover-color: #fff;">
+                            <i class="fas fa-sign-in-alt"></i> Sign In
+                        </a>
+                    }
+                </div>
+            </div>
+            <div class="col-lg-6 text-center">
+                <div class="hero-img-container">
+                    <img src="https://placehold.co/600x450/43b5e4/ffffff?text=Smart+EHR+System" alt="Smart Healthcare System" class="img-fluid" loading="lazy" />
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 🔁 Infinite Logo Ticker -->
+
+<section class="logo-ticker">
+    <div class="logo-slide">
+        <img src="~/Content/Images/download.png" alt="Accredited" loading="lazy" />
+        <img src="~/Content/Images/hospital.png" alt="Partner Clinic" loading="lazy" />
+        <img src="~/Content/Images/secured.jpeg" alt="Secure Health" loading="lazy" />
+        <img src="~/Content/Images/best.jpeg" alt="Top Rated 2024" loading="lazy" />
+        <img src="~/Content/Images/google.jpeg" alt="Trusted Platform" loading="lazy" />
+        <img src="~/Content/Images/iso.jpeg" alt="Accredited" loading="lazy" />
+        <img src="~/Content/Images/jci.jpeg" alt="Partner Clinic" loading="lazy" />
+        <img src="~/Content/Images/net.jpeg" alt="Secure Health" loading="lazy" />
+        <img src="~/Content/Images/health.png" alt="Top Rated 2024" loading="lazy" />
+        <img src="~/Content/Images/trusted.jpg" alt="Trusted Platform" loading="lazy" />
+    </div>
+</section>
+
+<!-- Features Section -->
+
+<section class="features-section">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="display-5 font-weight-bold">Seamless Features, Better Outcomes</h2>
+            <p class="lead text-muted">A closer look at how our platform enhances your healthcare experience.</p>
+        </div>
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="card border-0 shadow-sm h-100 text-center feature-card">
+                    <div class="card-body p-4">
+                        <div class="feature-icon bg-primary text-white mb-3">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <h4 class="card-title text-dark">Instant Appointment Booking</h4>
+                        <p class="card-text text-muted">
+                            Find available specialists and book your visit instantly, with email and SMS reminders.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card border-0 shadow-sm h-100 text-center feature-card">
+                    <div class="card-body p-4">
+                        <div class="feature-icon bg-info text-white mb-3">
+                            <i class="fas fa-user-shield"></i>
+                        </div>
+                        <h4 class="card-title text-dark">Data Security & Privacy</h4>
+                        <p class="card-text text-muted">
+                            Your medical data is protected with industry-leading encryption and HIPAA compliance standards.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card border-0 shadow-sm h-100 text-center feature-card">
+                    <div class="card-body p-4">
+                        <div class="feature-icon bg-success text-white mb-3">
+                            <i class="fas fa-file-waveform"></i>
+                        </div>
+                        <h4 class="card-title text-dark">Digital Health Records</h4>
+                        <p class="card-text text-muted">
+                            Access your complete medical history, lab results, and prescriptions from one secure portal.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card border-0 shadow-sm h-100 text-center feature-card">
+                    <div class="card-body p-4">
+                        <div class="feature-icon bg-warning text-white mb-3" style="background-color:#f39c12 !important;">
+                            <i class="fas fa-notes-medical"></i>
+                        </div>
+                        <h4 class="card-title text-dark">AI-Powered Insights</h4>
+                        <p class="card-text text-muted">
+                            Doctors receive predictive insights to assist with diagnosis and personalized treatment plans.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card border-0 shadow-sm h-100 text-center feature-card">
+                    <div class="card-body p-4">
+                        <div class="feature-icon bg-danger text-white mb-3">
+                            <i class="fas fa-headset"></i>
+                        </div>
+                        <h4 class="card-title text-dark">24/7 Support</h4>
+                        <p class="card-text text-muted">
+                            Dedicated support team available around the clock to assist patients and medical staff.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card border-0 shadow-sm h-100 text-center feature-card">
+                    <div class="card-body p-4">
+                        <div class="feature-icon bg-secondary text-white mb-3">
+                            <i class="fas fa-money-check-alt"></i>
+                        </div>
+                        <h4 class="card-title text-dark">Integrated Billing</h4>
+                        <p class="card-text text-muted">
+                            View, manage, and pay your medical bills directly through the platform effortlessly.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 📊 Statistics/Metrics Section (ADDED CONTENT) -->
+
+<section class="stats-section">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="display-5 font-weight-bold">Trusted Results, Proven Impact</h2>
+            <p class="lead text-muted">Our growing numbers reflect our commitment to excellence in healthcare technology.</p>
+        </div>
+        <div class="row text-center justify-content-around">
+            <div class="col-6 col-md-3 mb-4">
+                <h3 class="display-4 font-weight-bold" style="color: var(--primary-dark);">12+</h3>
+                <p class="lead text-muted">Years in Service</p>
+            </div>
+            <div class="col-6 col-md-3 mb-4">
+                <h3 class="display-4 font-weight-bold" style="color: var(--secondary-color);">50K+</h3>
+                <p class="lead text-muted">Patients Served</p>
+            </div>
+            <div class="col-6 col-md-3 mb-4">
+                <h3 class="display-4 font-weight-bold" style="color: var(--primary-color);">800+</h3>
+                <p class="lead text-muted">Verified Doctors</p>
+            </div>
+            <div class="col-6 col-md-3 mb-4">
+                <h3 class="display-4 font-weight-bold" style="color: #27ae60;">99%</h3>
+                <p class="lead text-muted">Data Security Rating</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials Carousel -->
+
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="display-5 font-weight-bold">What Our Users Say</h2>
+            <p class="lead text-muted">Trusted by thousands of healthcare professionals and patients.</p>
+        </div>
+
+        <div id="testimonialCarousel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <div class="row justify-content-center">
+                        <div class="col-lg-8">
+                            <div class="testimonial-card">
+                                <i class="fas fa-quote-left mb-3"></i>
+                                <p class="lead text-dark">
+                                    "The Smart Healthcare System has revolutionized how I manage my appointments and patient records. It's incredibly intuitive and secure. A massive time-saver for any modern clinic."
+                                </p>
+                                <p class="font-weight-bold text-primary">- Dr. Evelyn Reed, Cardiologist</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <div class="row justify-content-center">
+                        <div class="col-lg-8">
+                            <div class="testimonial-card">
+                                <i class="fas fa-quote-left mb-3"></i>
+                                <p class="lead text-dark">
+                                    "Booking my son's pediatrician appointment used to be a headache. Now I can see all available slots and manage his reports instantly. A truly patient-friendly platform!"
+                                </p>
+                                <p class="font-weight-bold text-primary">- Sarah K., Patient Guardian</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <div class="row justify-content-center">
+                        <div class="col-lg-8">
+                            <div class="testimonial-card">
+                                <i class="fas fa-quote-left mb-3"></i>
+                                <p class="lead text-dark">
+                                    "The integrated billing and reporting features have streamlined our clinic's back office operations. Highly recommend SmartHealthCare for efficiency and compliance."
+                                </p>
+                                <p class="font-weight-bold text-primary">- James P., Clinic Administrator</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true" style="filter: invert(100%);"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true" style="filter: invert(100%);"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+        </div>
+    </div>
+
+</section>
+
+<!-- How It Works -->
+
+<section class="how-it-works-section">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="display-5 font-weight-bold">How It Works in 3 Steps</h2>
+            <p class="lead text-muted">A straightforward process designed for maximum convenience.</p>
+        </div>
+        <div class="row justify-content-center">
+            <div class="col-md-4 mb-4 text-center">
+                <div class="step-number mb-3">1</div>
+                <h4 class="text-dark">Register & Verify</h4>
+                <p class="text-muted">Quickly create your secure patient or professional account.</p>
+            </div>
+            <div class="col-md-4 mb-4 text-center">
+                <div class="step-number mb-3" style="background-color: var(--secondary-color);">2</div>
+                <h4 class="text-dark">Connect & Schedule</h4>
+                <p class="text-muted">Find your doctor, check their availability, and book your visit.</p>
+            </div>
+            <div class="col-md-4 mb-4 text-center">
+                <div class="step-number mb-3" style="background-color: var(--primary-dark);">3</div>
+                <h4 class="text-dark">Manage & Review</h4>
+                <p class="text-muted">View your consultation summary, digital records, and prescriptions.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+
+<section class="cta-section text-white">
+    <div class="container text-center">
+        <h2 class="display-5 mb-3">Your Journey to Smarter Healthcare Starts Now</h2>
+        <p class="lead mb-4">Don't wait. Experience the future of medical management today.</p>
+        @if (!User.Identity.IsAuthenticated)
+        {
+            <a href="@Url.Action("Register", "Account")" class="btn btn-light btn-lg">
+                <i class="fas fa-heartbeat"></i> Join SmartHealthCare
+            </a>
+        }
+    </div>
+</section>
+
+<!-- End Content -->
